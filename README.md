@@ -80,6 +80,10 @@ Dark mode follows the toggle in the app, not the system theme. The `html.dark` c
 
 The app is a static site. Run `bun run build` and host the `dist/` folder on any static host (Vercel, Netlify, Cloudflare Pages, GitHub Pages).
 
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
 ## Notes
 
 - No seeded test data ships with the app.
