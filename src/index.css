@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Make `dark:` follow the .dark class on <html> (set by the Dark Mode button),
+   not the system color mode. Without this, Tailwind v4 uses prefers-color-scheme. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-accent: #4f46e5;
   --color-accent-hover: #4338ca;
@@ -17,6 +21,12 @@
 body {
   margin: 0;
   font-family: var(--font-sans);
+  /* Match the page background so short pages never show a white strip in dark mode. */
+  background-color: #fafafa;
+}
+
+.dark body {
+  background-color: #0a0a0a;
 }
 
 * {

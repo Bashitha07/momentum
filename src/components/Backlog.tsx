@@ -126,19 +126,20 @@ export default function Backlog() {
       <div className="space-y-3">
         {filtered.map((task) => (
           <div key={task.id} className="bg-white dark:bg-neutral-900 rounded-xl p-4 border border-neutral-200 dark:border-neutral-800">
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <div className="font-medium">{task.title}</div>
+            {/* Stack title and actions on phones. Side by side from the sm breakpoint up. */}
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-2">
+              <div className="min-w-0">
+                <div className="font-medium break-words">{task.title}</div>
                 <div className="text-xs text-neutral-500 mt-1">
                   {task.category} · {task.estimated_minutes} min · {task.friction_level} friction · {task.status}
                   {task.due ? ` · due ${new Date(task.due).toLocaleDateString()}` : ''}
                   {` · importance ${task.importance ?? 2}/3`}
                 </div>
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
                 <button onClick={() => startEdit(task)} className="text-xs px-2 py-1 rounded border border-neutral-300 dark:border-neutral-700">Edit</button>
                 <button onClick={() => handleSplit(task)} className="text-xs px-2 py-1 rounded border border-neutral-300 dark:border-neutral-700">Break It Down</button>
-                <select value={task.status} onChange={(e) => setStatus(task, e.target.value as TaskStatus)} className="text-xs border rounded px-1">
+                <select value={task.status} onChange={(e) => setStatus(task, e.target.value as TaskStatus)} className="text-xs border border-neutral-300 dark:border-neutral-700 bg-transparent rounded px-2 py-1">
                   <option>Backlog</option><option>Today</option><option>In-Progress</option><option>Completed</option>
                 </select>
                 <button onClick={() => deleteTask(task.id)} className="text-xs text-red-500">Delete</button>
